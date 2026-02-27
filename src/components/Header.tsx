@@ -20,6 +20,11 @@ export const Header: React.FC = () => {
                 Home
               </Link>
             </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/topics">
+                专题
+              </Link>
+            </li>
             {!isLoggedIn ? (
               <>
                 <li className="nav-item">

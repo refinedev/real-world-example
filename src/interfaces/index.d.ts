@@ -33,3 +33,13 @@ export interface IAuthor {
   image: string;
   username: string;
 }
+
+export interface ITopic {
+  id: number;
+  slug: string;
+  title: string;
+  description: string;
+  coverImage: string;
+  articleCount: number;
+  createdAt: string;
+}
