@@ -13,6 +13,8 @@ import { ProfilePage } from "./pages/profile";
 import { SettingsPage } from "./pages/settings";
 import { EditorPage, EditArticlePage } from "./pages/editor";
 import { ArticlePage } from "./pages/article";
+import { TopicListPage } from "./pages/topic";
+import { TopicDetailPage } from "./pages/topic/detail";
 
 import { TOKEN_KEY } from "./constants";
 
@@ -75,6 +77,8 @@ function App() {
             <Route path="profile/:username" element={<ProfilePage />} />
             <Route path="profile/:username/:page" element={<ProfilePage />} />
             <Route path="editor/:slug" element={<EditArticlePage />} />
+            <Route path="topics" element={<TopicListPage />} />
+            <Route path="topic/:id" element={<TopicDetailPage />} />
 
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
