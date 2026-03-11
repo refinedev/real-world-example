@@ -1,15 +1,26 @@
 import { useGetIdentity } from "@refinedev/core";
 import { Link } from "react-router-dom";
 import { IUser } from "../interfaces";
+import { useEffect, useState } from "react";
 
 export const Header: React.FC = () => {
   const { data: user } = useGetIdentity<IUser>();
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const isLoggedIn = !!user;
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <>
-      <nav className="navbar navbar-light">
+      <nav className={`navbar navbar-light ${isScrolled ? "navbar-scrolled" : ""}`}>
         <div className="container">
           <Link className="navbar-brand" to="/">
             conduit
@@ -18,6 +29,11 @@ export const Header: React.FC = () => {
             <li className="nav-item">
               <Link className="nav-link" to="/">
                 Home
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/topics">
+                专题
               </Link>
             </li>
             {!isLoggedIn ? (
